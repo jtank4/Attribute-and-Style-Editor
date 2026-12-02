@@ -2,7 +2,7 @@
   {
     "url": "www.instagram.com",
     "refresh": 1000,
-    "notes": "this set of rules adds a volume bar and a time scrub bar to videos on instagram.com",
+    "notes": "this set of rules adds a time scrub bar to videos on instagram.com. I also recommend adding the following filter to ublock origin. This will prevent them from adding the event listener that mutes the video every time you play it: instagram.com##+js(aeld, play)",
     "elements": [
       {
         "selector": "video",
@@ -11,35 +11,10 @@
         }
       },
       {
-        "selector": "video + div > div",
-        "hasStyles": {
-          "top":"0px",
-          "right":"0px",
-          "bottom":"0px",
-          "left":"0px",
-          "position":"absolute"
-        },
+        "selector": "div[aria-label='Video player']",
         "setStyles": {
-          "pointer-events": "none"
-        }
-      },
-      {
-        "selector": "div:empty",
-        "hasStyles": {
-          "top":"0px",
-          "right":"0px",
-          "bottom":"0px",
-          "left":"0px",
-          "position":"absolute"
-        },
-        "setStyles": {
-          "pointer-events": "none"
-        }
-      },
-      {
-        "selector": "video + img",
-        "setStyles": {
-          "pointer-events": "none"
+          "pointer-events": "none",
+          "display": "none"
         }
       }
     ]
